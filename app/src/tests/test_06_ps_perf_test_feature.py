@@ -51,8 +51,8 @@ def prepare_parallelstore_files(k8s_client):
     assert pods.items, f"No pods found for app '{app_name}' in namespace '{namespace}'."
     pod_name = pods.items[0].metadata.name
 
-    num_files = 5
-    file_size_kb = 5  # 5KB
+    num_files = 100
+    file_size_kb = 5 * 1024  # 5MB
     file_size_bytes = file_size_kb * 1024  # Convert to bytes
 
     # Step 1: **Remove all existing files in the mount path**
@@ -132,7 +132,7 @@ def scale_deployment(k8s_client):
         raise RuntimeError(f"Deployment '{deployment_name}' did not scale to {replicas} replicas within {timeout} seconds.")
 
     # Wait for 10 minutes before proceeding
-    wait_time = 2 * 60  # 10 minutes in seconds
+    wait_time = 10 * 60  # 10 minutes in seconds
     logger.info(f"Waiting for {wait_time / 60} minutes to let all pods run before performance testing...")
     time.sleep(wait_time)
     logger.info("10-minute waiting period completed. Proceeding with performance validation.")
